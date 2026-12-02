@@ -1,6 +1,6 @@
 {
   "name": "gemini-dsh",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "description": "Gemini models from your Google Antigravity subscription inside DeepSeek Harness: Google OAuth, multi-account quotas, Google Search grounding, and image, audio, video and PDF understanding.",
   "keywords": [

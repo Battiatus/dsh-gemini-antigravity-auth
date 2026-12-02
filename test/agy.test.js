@@ -145,6 +145,12 @@ test('erreurs d\'appel : quota épuisé avec délai lisible, saturation à rées
   assert.equal(quota.retryable, false);
   const busy = callFailure(429, JSON.stringify({ error: { message: 'No capacity available for model', details: [{ reason: 'MODEL_CAPACITY_EXHAUSTED' }] } }));
   assert.equal(busy.retryable, true);
+  // 429 nu de cloudcode-pa, renvoyé même avec le quota intact : limitation passagère, pas un quota épuisé
+  const bare = callFailure(429, JSON.stringify({ error: { code: 429, message: 'Resource has been exhausted (e.g. check quota).', status: 'RESOURCE_EXHAUSTED' } }));
+  assert.doesNotMatch(bare.message, /quota reached/);
+  assert.equal(bare.retryable, true);
+  assert.equal(bare.quota, false);
+  assert.equal(quota.quota, true);
   assert.equal(callFailure(503, 'unavailable').retryable, true);
   assert.equal(callFailure(400, 'bad').message, 'Antigravity 400: bad');
 });
